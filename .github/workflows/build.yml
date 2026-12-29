@@ -10,8 +10,9 @@ jobs:
           distribution: temurin
           java-version: 25
       - run: unzip -o koyal-client-template-1.21.11.zip -d proj
+      - run: cp KoyalClientClient.java proj/src/client/java/com/koyal/client/client/KoyalClientClient.java
       - run: chmod +x gradlew && ./gradlew build
-        working-directory: proj
+        working-directory: proj 
       - uses: actions/upload-artifact@v6
         with:
           name: koyal-jar
